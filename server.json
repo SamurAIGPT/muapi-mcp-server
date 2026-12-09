@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.samuraigpt/muapi-mcp-server",
+  "title": "MuAPI",
+  "description": "Generate and edit images, video and audio through the MuAPI model catalog.",
+  "repository": {
+    "url": "https://github.com/SamurAIGPT/muapi-mcp-server",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.muapi.ai/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "MuAPI API key as a Bearer token",
+          "isRequired": true,
+          "value": "Bearer {api_key}",
+          "variables": {
+            "api_key": {
+              "description": "MuAPI API key",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
