@@ -15,9 +15,16 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer YOUR_MUAPI_KEY",
+          "description": "MuAPI API key as a Bearer token",
           "isRequired": true,
-          "isSecret": true
+          "value": "Bearer {api_key}",
+          "variables": {
+            "api_key": {
+              "description": "MuAPI API key",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
         }
       ]
     }
