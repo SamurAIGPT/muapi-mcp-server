@@ -7,43 +7,33 @@ Connect any MCP-compatible AI assistant to [muapi.ai](https://muapi.ai?utm_sourc
 
 [![muapi](https://img.shields.io/badge/muapi.ai-platform-blue)](https://muapi.ai?utm_source=github&utm_medium=readme&utm_campaign=muapi-mcp-server)
 [![MCP](https://img.shields.io/badge/MCP-compatible-green)](https://modelcontextprotocol.io)
-[![smithery badge](https://smithery.ai/badge/am-1m1k/muapi)](https://smithery.ai/servers/am-1m1k/muapi)
 
 ---
 
-## Install via Smithery
+## Quick Start
 
-The easiest way to install for any MCP client:
+Create a MuAPI key on the [API Keys page](https://muapi.ai/access-keys?utm_source=github&utm_medium=readme&utm_campaign=muapi-mcp-server) and choose a connection method:
 
-```bash
-npx -y @smithery/cli install am-1m1k/muapi --client claude
-```
+- **Claude Code or Claude Desktop:** Use the local MuAPI CLI over stdio.
+- **Cursor or Windsurf:** Connect directly to `https://api.muapi.ai/mcp` with a Bearer token. If you use another client, verify it supports Streamable HTTP and custom authorization headers.
 
-Or browse the listing: [smithery.ai/servers/am-1m1k/muapi](https://smithery.ai/servers/am-1m1k/muapi)
+The [MuAPI MCP setup guide](https://muapi.ai/docs/mcp) covers both transports and their tool differences. The [Smithery installer is retired](https://www.smithery.ai/future); use one of the direct setup paths below.
 
-## Related Projects
-
-- [seedance-2-mcp](https://github.com/Anil-matcha/seedance-2-mcp) — Focused MCP server for Seedance 2 video generation with model-specific schemas.
-- [seedance-2.5-mcp](https://github.com/Anil-matcha/seedance-2.5-mcp) — Focused MCP server for Seedance 2.5 Preview with 720p/480p route selection.
-- [muapi-skills](https://github.com/SamurAIGPT/muapi-skills) — Agent skills for Claude Code, Cursor and Codex: a one-command alternative to MCP for discovering and running the same Muapi models.
-
----
-
-## Quick Start (Hosted — Recommended)
-
-The fastest way: use the hosted MCP server at `https://api.muapi.ai/mcp`. No installation required — just add it to your client.
-
-**Get your API key at [muapi.ai/dashboard/keys](https://muapi.ai/dashboard/keys?utm_source=github&utm_medium=readme&utm_campaign=muapi-mcp-server)**
-
-### Claude Code
+### Claude Code (local stdio)
 
 ```bash
-claude mcp add --transport http muapi \
-  https://api.muapi.ai/mcp \
-  --header "Authorization: Bearer YOUR_MUAPI_KEY"
+npm install -g muapi-cli
+muapi auth configure
+claude mcp add --transport stdio --scope local muapi -- muapi mcp serve
 ```
 
-### Cursor
+`muapi auth configure` saves the key for the local CLI. Do not paste your key into a conversation or commit it to a repository. If `muapi` is already configured as a remote server in Claude Code, remove that entry in its existing scope before adding the local one.
+
+### Claude Desktop (local stdio)
+
+Install and configure the CLI as above, then follow the [Claude Desktop steps](https://muapi.ai/docs/mcp). If the app cannot find `muapi` on its PATH, use the full path to the executable in the client configuration.
+
+### Cursor (hosted HTTP)
 
 Open `Cmd+Shift+P` → **Open MCP settings** and add to `mcp.json`:
 
@@ -60,7 +50,7 @@ Open `Cmd+Shift+P` → **Open MCP settings** and add to `mcp.json`:
 }
 ```
 
-### Windsurf
+### Windsurf (hosted HTTP)
 
 Open **Settings → MCP** and add:
 
@@ -77,28 +67,21 @@ Open **Settings → MCP** and add:
 }
 ```
 
-### Claude Desktop / Other clients
+### Verify in a fresh session
 
-Add to your MCP client config:
+Restart the client or start a new session. Ask it to use the MuAPI tool to check your credit balance without generating anything. Verify that it actually calls the tool and returns a result. A connected status alone does not verify tool access.
 
-```json
-{
-  "mcpServers": {
-    "muapi": {
-      "url": "https://api.muapi.ai/mcp",
-      "headers": {
-        "Authorization": "Bearer YOUR_MUAPI_KEY"
-      }
-    }
-  }
-}
-```
+## Related Projects
+
+- [seedance-2-mcp](https://github.com/Anil-matcha/seedance-2-mcp) — Focused MCP server for Seedance 2 video generation with model-specific schemas.
+- [seedance-2.5-mcp](https://github.com/Anil-matcha/seedance-2.5-mcp) — Focused MCP server for Seedance 2.5 Preview with 720p/480p route selection.
+- [muapi-skills](https://github.com/SamurAIGPT/muapi-skills) — Agent skills for Claude Code, Cursor and Codex: a one-command alternative to MCP for discovering and running the same Muapi models.
 
 ---
 
 ## Self-Hosted Setup
 
-If you want to run your own MCP server instance:
+This repository's Python HTTP server is a REST wrapper with the paths listed in [API Reference](#api-reference). It is not the same transport as the hosted Streamable HTTP endpoint. To connect an MCP client, use the [Quick Start](#quick-start) above.
 
 ### 1. Clone the repo
 
@@ -127,21 +110,10 @@ python mcp_server.py
 
 The server starts at `http://localhost:8000`.
 
-### 5. Configure your client
+### 5. Check the REST server
 
-Point your MCP client to your local server:
-
-```json
-{
-  "mcpServers": {
-    "muapi": {
-      "url": "http://localhost:8000",
-      "headers": {
-        "x-api-key": "YOUR_MUAPI_KEY"
-      }
-    }
-  }
-}
+```bash
+curl --fail http://localhost:8000/health
 ```
 
 ### Environment Variables
@@ -285,7 +257,7 @@ Authorization: Bearer YOUR_MUAPI_KEY
 
 **Self-hosted server** — pass via `x-api-key` header or set `MUAPIAPP_API_KEY` environment variable.
 
-Get your API key at [muapi.ai/dashboard/keys](https://muapi.ai/dashboard/keys?utm_source=github&utm_medium=readme&utm_campaign=muapi-mcp-server).
+Get your API key on the [API Keys page](https://muapi.ai/access-keys?utm_source=github&utm_medium=readme&utm_campaign=muapi-mcp-server).
 
 ---
 
