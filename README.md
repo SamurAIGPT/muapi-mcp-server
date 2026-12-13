@@ -289,6 +289,10 @@ Get your API key at [muapi.ai/dashboard/keys](https://muapi.ai/dashboard/keys?ut
 
 ---
 
+## MuAPI in Suparagent
+
+[Suparagent](https://suparagent.ai/) is an open-source workspace for named AI agents. To give selected agents MuAPI research tools, connect your MuAPI data key under **Settings → Integrations** and grant access per agent. This built-in connection uses the MuAPI REST API. See the [Suparagent setup guide](https://github.com/Anil-matcha/suparagent/blob/main/docs/CONNECTED_APPS.md#muapi-settings--integrations) for permissions, cost estimates, and approval prompts. Sandbox compute uses a separate key.
+
 ## Links
 
 - [muapi.ai](https://muapi.ai?utm_source=github&utm_medium=readme&utm_campaign=muapi-mcp-server) — Platform
