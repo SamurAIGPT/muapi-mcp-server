@@ -238,6 +238,21 @@ Once your MCP client is connected, you can ask your AI assistant naturally:
 
 ---
 
+## Discovering Seedance 2.6 on MuAPI
+
+The hosted MuAPI catalog lists these international Seedance 2.6 model identifiers (checked December 18, 2026):
+
+| Workflow | Catalog identifier |
+|---|---|
+| Text to video | `seedance-2.6-intl-text-to-video` |
+| Image to video | `seedance-2.6-intl-image-to-video` |
+| First and last frame | `seedance-2.6-intl-first-last-frame` |
+| Reference to video | `seedance-2.6-intl-reference-to-video` |
+
+Use the hosted `search_models` discovery tool with the keyword `seedance` to check current availability. For a self-hosted checkout, check `GET /mcp/tools` and the local model configuration; catalog entries may differ from the hosted service. Consult the [Seedance 2.6 model page](https://muapi.ai/seedance-2.6) and [video generation documentation](https://muapi.ai/docs/video-generation) for current request schemas, access and pricing. Do not assume the older 2.5 request body or pricing applies to 2.6. Confirm a generation budget before submitting a billable job, retain the returned request ID, and poll for the result rather than resubmitting on a frontend timeout.
+
+---
+
 ## How Async Generation Works
 
 Most generation tools return a `request_id` immediately:
